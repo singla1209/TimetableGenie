@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Flask Demo</title>
+</head>
+<body>
+  <h2>Online Calculator</h2>
+  <input type="number" id="x" placeholder="Enter X">
+  <input type="number" id="y" placeholder="Enter Y">
+  <button onclick="calculate()">Calculate</button>
+  <p id="result"></p>
+
+  <script>
+    async function calculate() {
+      let x = document.getElementById("x").value;
+      let y = document.getElementById("y").value;
+
+      let res = await fetch("/api/calc", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({x, y})
+      });
+
+      let data = await res.json();
+      document.getElementById("result").innerText = "Result: " + data.result;
+    }
+  </script>
+</body>
+</html>
