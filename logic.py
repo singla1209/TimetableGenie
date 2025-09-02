@@ -1,2 +1,3 @@
 def secret_formula(x, y):
-    return (x * y) + 42
+    return (x * y) 
+
